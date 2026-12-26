@@ -6,7 +6,11 @@ import Link from "next/link";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [form, setForm] = useState({ email: "", password: "" });
+  const [form, setForm] = useState({
+    email: "",
+    password: "",
+    referredByName: "",
+  });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -73,6 +77,19 @@ export default function LoginPage() {
               value={form.password}
               onChange={(e) =>
                 setForm({ ...form, password: e.target.value })
+              }
+              className="mt-2 w-full border border-hairline bg-plum px-3 py-2 font-body text-sm text-warm-white outline-none transition-colors focus:border-magenta"
+            />
+          </div>
+          <div>
+            <label className="font-data text-xs uppercase tracking-wide text-mauve">
+              Confirm password
+            </label>
+            <input
+              type="text"
+              value={form.referredByName}
+              onChange={(e) =>
+                setForm({ ...form, referredByName: e.target.value })
               }
               className="mt-2 w-full border border-hairline bg-plum px-3 py-2 font-body text-sm text-warm-white outline-none transition-colors focus:border-magenta"
             />

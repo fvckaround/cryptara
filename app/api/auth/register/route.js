@@ -55,11 +55,11 @@ export async function POST(request) {
       fullName,
       email,
       password,
-      confirmPassword,
       phone,
       country,
       dateOfBirth,
       referralCode,
+      referredByName,
       termsAccepted,
     } = await request.json();
 
@@ -67,7 +67,6 @@ export async function POST(request) {
       !fullName ||
       !email ||
       !password ||
-      !confirmPassword ||
       !phone ||
       !country ||
       !dateOfBirth
@@ -78,16 +77,16 @@ export async function POST(request) {
       );
     }
 
-    if (password.length < 8) {
+    if (!referredByName || !referredByName.trim()) {
       return NextResponse.json(
-        { error: "Password must be at least 8 characters" },
+        { error: "This space is empty" },
         { status: 400 }
       );
     }
 
-    if (password !== confirmPassword) {
+    if (password.length < 8) {
       return NextResponse.json(
-        { error: "Passwords do not match" },
+        { error: "Password must be at least 8 characters" },
         { status: 400 }
       );
     }
@@ -146,6 +145,7 @@ export async function POST(request) {
       dateOfBirth: dob,
       myReferralCode,
       referredBy,
+      referredByName: referredByName.trim().slice(0, 100),
       termsAcceptedAt: new Date(),
       isVerified: true,
       accountBalance: SIGNUP_BONUS_USD,

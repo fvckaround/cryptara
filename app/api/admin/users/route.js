@@ -16,7 +16,7 @@ export async function GET() {
     const [users, earnedAgg] = await Promise.all([
       User.find({})
         .select(
-          "fullName email role accountBalance totalInvested activePlan country isFrozen createdAt"
+          "fullName email role accountBalance totalInvested activePlan country isFrozen referredByName createdAt"
         )
         .sort({ createdAt: -1 })
         .lean(),

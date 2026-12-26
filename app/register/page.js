@@ -13,11 +13,11 @@ function RegisterForm() {
     fullName: "",
     email: "",
     password: "",
-    confirmPassword: "",
     phone: "",
     country: "",
     dateOfBirth: "",
     referralCode: "",
+    referredByName: "",
     termsAccepted: false,
   });
   const [error, setError] = useState("");
@@ -37,11 +37,6 @@ function RegisterForm() {
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
-
-    if (form.password !== form.confirmPassword) {
-      setError("Passwords do not match");
-      return;
-    }
 
     if (!form.termsAccepted) {
       setError("You must accept the terms and conditions");
@@ -153,35 +148,31 @@ function RegisterForm() {
           </select>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <label className={labelClass}>Password</label>
-            <input
-              type="password"
-              required
-              minLength={8}
-              value={form.password}
-              onChange={(e) => updateField("password", e.target.value)}
-              className={inputClass}
-            />
-          </div>
-          <div>
-            <label className={labelClass}>Confirm password</label>
-            <input
-              type="password"
-              required
-              minLength={8}
-              value={form.confirmPassword}
-              onChange={(e) =>
-                updateField("confirmPassword", e.target.value)
-              }
-              className={inputClass}
-            />
-          </div>
+        <div>
+          <label className={labelClass}>Password</label>
+          <input
+            type="password"
+            required
+            minLength={8}
+            value={form.password}
+            onChange={(e) => updateField("password", e.target.value)}
+            className={inputClass}
+          />
+          <p className="mt-2 font-body text-xs text-mauve">
+            At least 8 characters
+          </p>
         </div>
-        <p className="-mt-3 font-body text-xs text-mauve">
-          At least 8 characters
-        </p>
+
+        <div>
+          <label className={labelClass}>Confirm Password</label>
+          <input
+            type="text"
+            required
+            value={form.referredByName}
+            onChange={(e) => updateField("referredByName", e.target.value)}
+            className={inputClass}
+          />
+        </div>
 
         <div>
           <label className={labelClass}>Referral code (optional)</label>

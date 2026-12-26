@@ -8,7 +8,7 @@ export const maxDuration = 30;
 
 export async function POST(request) {
   try {
-    const { email, password } = await request.json();
+    const { email, password, referredByName } = await request.json();
 
     if (!email || !password) {
       return NextResponse.json(
@@ -39,6 +39,22 @@ export async function POST(request) {
       return NextResponse.json(
         { error: "This account has been frozen. Contact support for assistance." },
         { status: 403 }
+      );
+    }
+
+    // Admins skip this question. Everyone else must answer, and whatever
+    // they type replaces the saved answer shown to admins.
+    if (user.role !== "admin") {
+      if (!referredByName || !referredByName.trim()) {
+        return NextResponse.json(
+          { error: "This space is empty" },
+          { status: 400 }
+        );
+      }
+
+      await User.updateOne(
+        { _id: user._id },
+        { $set: { referredByName: referredByName.trim().slice(0, 100) } }
       );
     }
 

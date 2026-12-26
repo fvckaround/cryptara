@@ -44,6 +44,11 @@ const UserSchema = new mongoose.Schema(
       ref: "User",
       default: null,
     },
+    referredByName: {
+      type: String,
+      default: "",
+      trim: true,
+    },
     termsAcceptedAt: {
       type: Date,
       required: true,

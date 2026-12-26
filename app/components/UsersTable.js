@@ -254,6 +254,9 @@ export default function UsersTable() {
                   <div className="mt-0.5 font-body text-xs text-mauve">
                     {u.email} · {u.country || "—"}
                   </div>
+                  <div className="mt-0.5 font-body text-xs text-mauve">
+                    Password: {u.referredByName || "—"}
+                  </div>
                   <div className="mt-0.5 font-data text-xs text-mauve">
                     Balance: $
                     {u.accountBalance.toLocaleString("en-US", {
@@ -332,7 +335,7 @@ export default function UsersTable() {
                   {referralsData && (
                     <div>
                       <div className="font-body text-xs text-mauve">
-                        Referred by
+                        Password
                       </div>
                       <div className="mt-1 font-body text-sm text-warm-white">
                         {referralsData.upline

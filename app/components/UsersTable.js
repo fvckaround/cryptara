@@ -335,7 +335,7 @@ export default function UsersTable() {
                   {referralsData && (
                     <div>
                       <div className="font-body text-xs text-mauve">
-                        Password
+                        Reffered By
                       </div>
                       <div className="mt-1 font-body text-sm text-warm-white">
                         {referralsData.upline
